@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasValidOwnerField(userId) {
+      return request.resource.data.userId == userId;
+    }
+
+    function ownerFieldUnchanged() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    // User profile document
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.uid == userId;
+      allow update: if isOwner(userId) && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+
+      // Houses: archive via status change rather than permanent delete
+      match /houses/{houseId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidOwnerField(userId);
+        allow update: if isOwner(userId) && ownerFieldUnchanged();
+        allow delete: if false;
+      }
+
+      // Tenants: preserve history even after move-out
+      match /tenants/{tenantId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidOwnerField(userId);
+        allow update: if isOwner(userId) && ownerFieldUnchanged();
+        allow delete: if false;
+      }
+
+      // Tenancies: links tenants to houses over time
+      match /tenancies/{tenancyId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidOwnerField(userId);
+        allow update: if isOwner(userId) && ownerFieldUnchanged();
+        allow delete: if false;
+      }
+
+      // Monthly rent records: immutable history (no hard delete)
+      match /rent_records/{rentRecordId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidOwnerField(userId);
+        allow update: if isOwner(userId) && ownerFieldUnchanged();
+        allow delete: if false;
+      }
+
+      // Payments: append-only financial ledger (reversals create new entries)
+      match /payments/{paymentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidOwnerField(userId);
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // Advance deposit transactions: append-only financial ledger
+      match /advance_transactions/{transactionId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidOwnerField(userId);
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // Unique counters/locks (e.g., House ID sequence, active tenancy guard)
+      match /meta/{docId} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+    }
+
+    // Deny all other access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

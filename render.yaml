@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: rental-house-manager-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FIREBASE_PROJECT_ID
+        value: rental-house-manager-a05b3
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://rental-house-manager-a05b3.web.app,https://rental-house-manager-a05b3.firebaseapp.com
+      - key: USE_FIREBASE_EMULATOR
+        value: "false"

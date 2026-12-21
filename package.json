@@ -1,0 +1,19 @@
+{
+  "name": "rental-house-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rental House Manager - Expo app + Express API (Render) with Firebase Hosting, Firestore, and Auth",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix mobile install",
+    "build:api": "npm --prefix backend run build",
+    "build:web": "npm --prefix mobile run build:web",
+    "build": "npm run build:api && npm run build:web",
+    "serve:web": "npm run build:web && firebase emulators:start --only hosting",
+    "deploy": "npm run build:web && firebase deploy --only hosting,firestore:rules,firestore:indexes",
+    "deploy:hosting": "npm run build:web && firebase deploy --only hosting",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes"
+  },
+  "devDependencies": {
+    "firebase-tools": "^16.0.1"
+  }
+}
