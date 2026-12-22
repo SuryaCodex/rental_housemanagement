@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { AppIcon as SymbolView } from '@/components/AppIcon';
 import React from 'react';
 import {
   Alert,

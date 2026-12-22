@@ -8,7 +8,7 @@
   },
   "hosting": {
     "public": "mobile/dist",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": ["firebase.json", "**/.*"],
     "rewrites": [
       {
         "source": "**",

@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon as SymbolView } from '@/components/AppIcon';
 import React, { useState } from 'react';
 import {
   Pressable,

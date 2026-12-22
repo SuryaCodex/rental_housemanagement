@@ -1,5 +1,5 @@
 import { Link, useFocusEffect } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { AppIcon as SymbolView } from '@/components/AppIcon';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
