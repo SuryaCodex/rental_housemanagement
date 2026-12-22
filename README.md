@@ -35,3 +35,4 @@ npm run deploy   # builds Expo web -> deploys Hosting + Firestore rules/indexes
 - **Android app (Expo EAS):** `cd mobile; eas build -p android --profile preview` (APK) or `--profile production` (AAB for Play Store).
 
 Full step-by-step instructions: [docs/TESTING_AND_DEPLOYMENT.md](docs/TESTING_AND_DEPLOYMENT.md).
+"# rental_housemanagement" 
